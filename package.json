@@ -1,0 +1,9 @@
+{
+  "name": "cuetrim",
+  "version": "0.1.0",
+  "description": "Offline SRT checker and editor for Chinese and English subtitles",
+  "private": true,
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test"}
+}

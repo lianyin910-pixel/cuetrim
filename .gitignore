@@ -1,0 +1,10 @@
+node_modules/
+*.mp4
+*.mov
+*.webm
+*.srt
+!examples/demo.srt
+*.zip
+.env*
+.DS_Store
+Thumbs.db

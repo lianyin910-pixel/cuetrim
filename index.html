@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src blob:">
+<title>CueTrim · 字幕校对台</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#caf75f"/><path d="M16 10H9v20h7m8 0h7V10h-7m-9 15h10M15 19h6" stroke="#182222" stroke-width="3" fill="none"/></svg>CueTrim</div>
+  <span class="privacy">本地处理 · 文件不上传</span>
+  <button id="load">导入 SRT</button>
+  <button class="green" id="download">导出字幕 ↓</button>
+  <input type="file" id="srt" accept=".srt" hidden>
+</header>
+<main>
+  <section class="workspace">
+    <div class="titlebar"><div><small>SUBTITLE EDITOR</small><h1 id="filename">海岸末班车.srt</h1></div>
+      <button id="undo" disabled>↶ 撤销</button><button class="dark" id="fix">一键修复</button>
+    </div>
+    <div class="filters">
+      <button id="all" aria-pressed="true">全部字幕</button>
+      <button id="issues" aria-pressed="false">待检查</button>
+      <label>每行上限 <select id="columns" aria-label="每行上限">
+        <option value="24">12 汉字</option><option value="28" selected>14 汉字</option>
+        <option value="32">16 汉字</option><option value="40">20 汉字</option>
+      </select></label>
+    </div>
+    <div id="list"></div>
+    <details>
+      <summary>检查规则与自动修复范围</summary>
+      每个汉字按 2 个单位估算，英文字母按 1 个。超过两行、每秒超过 18 个单位或不足 0.9 秒都会提示。
+      一键修复尝试将过长的单行分成两行，并在时间充足时调整前一条的结束时间。不会移动开始时间。请复核后导出。
+      <button id="demo">重新打开示例</button>
+    </details>
+  </section>
+  <aside>
+    <div class="sidehead"><strong>竖屏预览</strong><button id="attach">＋ 本地视频</button>
+      <input type="file" id="movie" accept="video/*" hidden>
+    </div>
+    <div id="screen">
+      <video playsinline hidden></video>
+      <span id="mode">示例画面</span>
+      <div id="sub"></div>
+    </div>
+    <div class="controls"><button id="play" aria-label="播放">▶</button>
+      <input aria-label="进度" type="range" min="0" max="16000" step="1" value="0" id="seek">
+      <output id="time"></output>
+    </div>
+    <div id="hint">点击字幕定位，双击字幕修改内容和时间。</div>
+  </aside>
+</main>
+<dialog id="editor">
+  <form id="editForm">
+    <h2 id="editTitle">编辑字幕</h2>
+    <div class="times"><label>开始时间<input required id="start"></label><label>结束时间<input required id="end"></label></div>
+    <label>字幕内容<textarea id="caption" rows="4" required></textarea></label>
+    <p id="error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel">取消</button><button class="dark">保存</button></div>
+  </form>
+</dialog>
+<div id="status" role="status" hidden></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</html>
